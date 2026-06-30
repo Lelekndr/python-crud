@@ -9,11 +9,12 @@ from app.database import Base
 
 
 class Task(Base):
+    __tablename__ = "tasks"
     id: Mapped[uuid.UUID] = mapped_column(
         primary_key=True,
         default=uuid7
     )
-    tittle: Mapped[str] = mapped_column(String(250))
+    title: Mapped[str] = mapped_column(String(250))
     description: Mapped[str] = mapped_column(Text, default=None)
     completed: Mapped[bool] = mapped_column(
         default = False,

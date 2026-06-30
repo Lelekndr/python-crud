@@ -15,7 +15,8 @@ engine = create_async_engine(
     max_overflow=10,
     pool_timeout=30,
     pool_recycle=1800,
-    pool_pre_ping=True
+    pool_pre_ping=True,
+    connect_args={"ssl": False} 
 )
 
 #Criação da fábrica de sessão que utilizará a engine
